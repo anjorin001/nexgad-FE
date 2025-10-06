@@ -14,10 +14,8 @@ export const ForgotPasswordFlow = () => {
 
   const handleEmailSubmit = async (emailValue: string) => {
     setIsLoading(true);
-    console.log("email", emailValue);
     setEmail(email)
     try {
-      console.log("email", email);
       await api.post("/auth/forget-password", { email: emailValue });
       setStep(2);
     } catch (err: any) {

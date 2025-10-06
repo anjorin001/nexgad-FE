@@ -12,7 +12,6 @@ interface DecodedToken {
 const useAuthCheck = () => {
   const { setIsAuthenticated, isAuthenticated } = useAppContext();
   const location = useLocation();
-  console.log("is auth", isAuthenticated);
   useEffect(() => {
     const checkTokenValidity = () => {
       const token = localStorage.getItem("nexgad_token");

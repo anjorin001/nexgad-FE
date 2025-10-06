@@ -100,9 +100,7 @@ export const ChartAreaInteractive: React.FC<ChartAreaInteractiveProps> = ({
     return acc;
   }, {} as Record<string, { label: string; color: string }>);
 
-  React.useEffect(() => {
-    console.log(filteredData);
-  }, [timeRange]);
+
 
   return (
     <>

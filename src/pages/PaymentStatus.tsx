@@ -39,7 +39,6 @@ export const PaymentStatusPage: React.FC = () => {
           transactionId: callbackData.transactionId,
         };
 
-        console.log("data to send", data);
 
         const request = await api.post(`/payment/verify`, data);
         const response = request.data.data;
@@ -85,7 +84,6 @@ export const PaymentStatusPage: React.FC = () => {
 
   useEffect(() => {
     callbackData = extractPaymentReference();
-    console.log("reff", callbackData);
     verifyPayment();
   }, []);
 

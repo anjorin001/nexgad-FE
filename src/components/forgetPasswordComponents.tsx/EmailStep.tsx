@@ -9,7 +9,6 @@ export const EmailStep = ({ onSubmit, isLoading }) => {
     if (email && !isLoading) {
       onSubmit(email);
     }
-    console.log(email)
   };
 
   return (

@@ -80,7 +80,6 @@ const Listings = () => {
           };
 
           const queryString = qs.stringify(queryParams);
-          console.log("querystring", queryString);
           const [productRes, wishlistRes, cartRes] = await Promise.all([
             api.get(`/product?${queryString}`),
             api.get("/wishlist/ids"),
@@ -156,7 +155,6 @@ const Listings = () => {
           };
 
           const queryString = qs.stringify(queryParams);
-          console.log("querystring", queryString);
           const res = await api.get(`/product?${queryString}`);
 
           const payload = res?.data?.data ?? res?.data ?? {};

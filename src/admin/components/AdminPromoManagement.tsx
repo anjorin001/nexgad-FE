@@ -65,7 +65,6 @@ export const AdminPromoManagement: React.FC = () => {
       const request = await api.post("/promo-code/create", newPromo);
       const response = request.data;
 
-      console.log("respone", response.data)
       toast.success("promo created successfully");
       setPromoCodes((prev) => [...prev, response.data]);
       setIsDialogOpen(false);
@@ -148,8 +147,6 @@ export const AdminPromoManagement: React.FC = () => {
       const request = await api.patch(`/promo-code/${promoId}`);
       const response = request.data;
       const status = response.data.status;
-
-      console.log(response);
 
       setPromoCodes((prev) =>
         prev.map((p) => (p._id === promoId ? { ...p, status } : p))

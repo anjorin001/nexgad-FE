@@ -21,19 +21,14 @@ const DashBoard = () => {
   const navigate = useNavigate();
 
   const toast = useToast();
-  console.log("1");
 
   const getOverviewMetrics = async () => {
     setIsLoading(true);
-    console.log("loading fetch");
     try {
       const [metricsRes, chartRes] = await Promise.all([
         api.get("/order/metrics"),
         api.get("/order/chart-data"),
       ]);
-
-      console.log("metrics", metricsRes.data.data);
-      console.log("chartdARA", chartRes.data.data);
 
       setRawMetricsData(metricsRes.data.data);
       setChartRawData(chartRes.data.data);

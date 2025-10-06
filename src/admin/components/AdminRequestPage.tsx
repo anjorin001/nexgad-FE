@@ -371,9 +371,7 @@ const AdminGadgetRequestManagement: React.FC<
                         isCreateOfferLoading={isCreateOfferLoading}
                         request={selectedRequest}
                         onToggleChat={async (enabled) => {
-                          console.log("first");
                           await onToggleChat(selectedRequest._id, enabled);
-                          console.log("done now reconnecting...");
                           reconnect();
                         }}
                         onCreateOffer={(price) =>

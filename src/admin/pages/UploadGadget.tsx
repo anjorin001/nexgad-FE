@@ -17,7 +17,6 @@ const UploadGadget = () => {
   ): Promise<boolean> => {
     setIsLoading(true);
 
-    console.log(formData);
 
     const { images, ...rest } = formData;
     const fd = new FormData();
@@ -47,10 +46,6 @@ const UploadGadget = () => {
         fd.append(key, String(value));
       }
     });
-
-    for (let [key, value] of fd.entries()) {
-      console.log(key, value);
-    }
 
     try {
       await api.post("/product/create", fd, {

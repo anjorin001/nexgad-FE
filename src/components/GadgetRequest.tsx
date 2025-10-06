@@ -82,7 +82,6 @@ const RequestGadgetComponent: React.FC<gadgetRequestProp> = ({
   );
 
   const navigate = useNavigate();
-  // console.log("message", messages)
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement

@@ -80,7 +80,6 @@ export const ProductDetailCtn: React.FC<ProductDetailProps> = ({
     }
     return 0;
   };
-  console.log(isPageLoading);
 
   const getAvailabilityColor = () => {
     switch (product.availability) {

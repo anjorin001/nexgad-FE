@@ -88,7 +88,6 @@ const PopularCategories: React.FC<PopularCategoriesProps> = () => {
     },
   };
 
-  console.log("catcong", categoryConfig);
   const categories: Category[] = categoryData.map((c) => {
     const config = categoryConfig[c.category];
 

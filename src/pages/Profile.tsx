@@ -59,7 +59,6 @@ const Profile = () => {
         return;
       }
 
-      console.log("Only changed fields:", changedFields);
       const request = await api.post("/user", changedFields);
       const response = request.data;
 

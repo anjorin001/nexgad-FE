@@ -39,7 +39,6 @@ const Register = () => {
   const handRegister = async (formData: RegisterFormData) => {
     setIsLoading(true);
     try {
-      console.log("Axios Base URL:", api.defaults.baseURL);
       const request = await api.post("/auth/register", formData);
       toast.addToast({
         type: "success",
@@ -52,7 +51,6 @@ const Register = () => {
         duration: 0,
       });
     } catch (err: any) {
-      console.log(err);
       if (err.response && err.response.data) {
         handleBackendErrors(err.response.data);
         toast.error("Login Error", err.response.data.message);

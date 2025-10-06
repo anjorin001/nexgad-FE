@@ -45,7 +45,6 @@ const GagdetRequest = () => {
         ? `/request/all?${queryString}`
         : "/request/all";
 
-      console.log("enpoint", endpoint);
 
       const response = await api.get(endpoint);
       setRequests(response.data.data);

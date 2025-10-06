@@ -17,7 +17,6 @@ const OrderDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const orderId = slug;
-  console.log(slug);
 
   const handleGetOrderDetail = async () => {
     setIsPageLoading(true);

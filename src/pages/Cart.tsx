@@ -66,7 +66,6 @@ const Cart = () => {
       const response = request.data;
 
       const updatedCart = response.data;
-      console.log("updatedcart", updatedCart);
       setCart(updatedCart);
     } catch (err: any) {
       console.error(err);
@@ -85,7 +84,6 @@ const Cart = () => {
       const response = request.data;
 
       const updatedCart = response.data;
-      console.log("updatedcart", updatedCart);
       setCart(updatedCart);
     } catch (err: any) {
       console.error(err);
@@ -110,7 +108,6 @@ const Cart = () => {
         const response = removeItemRes.data;
         const updatedCart = response.data;
 
-        console.log("updatedcart", updatedCart);
 
         setCart(updatedCart);
         toast.success("", "item removed from cart successfull");
@@ -127,7 +124,6 @@ const Cart = () => {
         const response = request.data;
 
         const updatedCart = response.data;
-        console.log("updatedcart", updatedCart);
         setCart(updatedCart);
         toast.success("", "item removed from cart successfull");
       } catch (err: any) {

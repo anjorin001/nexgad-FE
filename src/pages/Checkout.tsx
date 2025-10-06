@@ -83,7 +83,6 @@ const Checkout = () => {
 
       if (response?.data) {
         const checkoutData = response.data;
-        console.log("first");
         setCheckout(checkoutData);
 
         // Set delivery address with proper fallbacks
@@ -131,7 +130,6 @@ const Checkout = () => {
         };
         const response = await api.delete("/checkout/remove-promo", { data });
 
-        console.log("Remove promo response:", response.data);
 
         if (response.data?.checkout) {
           setCheckout(response.data.checkout);
@@ -167,7 +165,6 @@ const Checkout = () => {
           code: promoCode.trim(),
         });
 
-        console.log("Apply promo response:", response.data);
 
         if (response.data.checkout) {
           setCheckout(response.data.checkout);
@@ -224,14 +221,12 @@ const Checkout = () => {
           estimatedDelivery: estimatedDelivery.toISOString(),
         };
 
-        console.log("Finalizing checkout with data:", checkoutData);
 
         const response = await api.post(
           "/checkout/finalize-checkout",
           checkoutData
         );
 
-        console.log("Finalize checkout response:", response.data);
 
         if (response.data?.data?.url) {
           toast.success("Order placed successfully!");

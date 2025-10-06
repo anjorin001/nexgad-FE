@@ -98,7 +98,6 @@ const ProductDetail = () => {
   useEffect(() => {
     handleGetProductDetail();
   }, [productId]);
-  console.log("first");
   return (
     <ProductDetailCtn
       isAddToCartLoading={isAddToCartLoading}

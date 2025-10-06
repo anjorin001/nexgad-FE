@@ -179,7 +179,6 @@ const CompactProductCards: React.FC<CompactProductCardsProps> = ({
   const handleWishlist = (e: React.MouseEvent, productId: string): void => {
     e.stopPropagation();
     // Add wishlist logic here
-    console.log("Added to wishlist:", productId);
   };
 
   return (

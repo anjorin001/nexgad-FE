@@ -25,7 +25,6 @@ const Order = () => {
       const request = await api.get(`/order?page=${page}&limit=${limit}`);
       const response = request.data;
 
-      console.log("resps", response)
 
       setOrders((prev) => [...prev, ...response?.data]);
 

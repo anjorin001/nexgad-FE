@@ -45,7 +45,6 @@ export function useChatMVP(requestId?: string) {
   // Initial fetch of history
   useEffect(() => {
     if (!requestId) return;
-console.log("fetching history ")
     const ac = new AbortController();
     let cancelled = false;
 
@@ -60,7 +59,6 @@ console.log("fetching history ")
       .then((res) => {
         if (cancelled) return;
         const msgs = res.data.chatMessages ?? [];
-        console.log("msg" , msgs)
         // mark seen & sort oldest -> newest
         msgs.forEach((m) => {
           if (m?._id) seen.current.add(m._id);
@@ -150,7 +148,6 @@ console.log("fetching history ")
 
       es.onopen = () => {
         setConnection("open");
-        console.log("SSE open", requestId);
       };
 
       es.onerror = (ev) => {

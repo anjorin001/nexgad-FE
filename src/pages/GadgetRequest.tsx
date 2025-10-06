@@ -82,7 +82,6 @@ const GadgetRequest = () => {
       formData[key] = value;
     });
 
-    console.log(formData);
 
     try {
       const request = await api.post("/request", formData);
