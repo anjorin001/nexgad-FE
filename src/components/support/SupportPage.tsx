@@ -261,7 +261,7 @@ export const SupportPage: React.FC<SupportPageProp> = ({
                                 className="text-sm mb-2"
                                 style={{ color: "#456882" }}
                               >
-                                Related to order: ({ticket.order.orderNumber})
+                                Related to order: ({(ticket.order as Order).orderNumber})
                               </div>
                             )}
 
