@@ -31,7 +31,7 @@ export const AddToWishlistRequest = () => {
         );
         toast.success("", "product removed from wishlist");
       } catch (err: any) {
-        console.error("Error sending reset token:", err);
+        console.error("Error", err);
 
         if (err.response) {
           toast.error(err.response.data.message || "Something went wrong");
@@ -56,7 +56,7 @@ export const AddToWishlistRequest = () => {
         );
         toast.success("", "product added to wishlist");
       } catch (err: any) {
-        console.error("Error sending reset token:", err);
+        console.error("Error", err);
 
         if (err.response) {
           toast.error(err.response.data.message || "Something went wrong");

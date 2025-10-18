@@ -33,7 +33,7 @@ const DashBoard = () => {
       setRawMetricsData(metricsRes.data.data);
       setChartRawData(chartRes.data.data);
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         if (err.response.data.message === "Access denied" || err.response.data.statusCode === 401) {

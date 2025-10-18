@@ -55,7 +55,7 @@ const UploadGadget = () => {
 
       return true;
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         if (err.response.message === "Unauthorized") {

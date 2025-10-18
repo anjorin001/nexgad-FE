@@ -65,7 +65,7 @@ const Profile = () => {
       localStorage.setItem("nexgad_user", JSON.stringify(response.data));
       toast.success("", "Profile updated successfully");
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         toast.error(err.response.data.message || "Something went wrong");
@@ -98,7 +98,7 @@ const Profile = () => {
         "Your password has been updated successfully"
       );
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         toast.error(err.response.data.message || "Something went wrong");
@@ -126,7 +126,7 @@ const Profile = () => {
         "Your account has been deleted successfully"
       );
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         toast.error(err.response.data.message || "Something went wrong");

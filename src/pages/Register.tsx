@@ -60,7 +60,7 @@ const Register = () => {
           "something went wrong, try again later"
         );
       }
-      console.error("Error sending reset token:", err);
+      console.error("Error:", err);
 
       if (
         err.code === "ERR_NETWORK" ||

@@ -88,7 +88,7 @@ const AdminAccountPage: React.FC = () => {
       setIsPasswordModalOpen(false);
       return true;
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         toast.error(err.response.data.message || "Something went wrong");

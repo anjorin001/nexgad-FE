@@ -55,7 +55,7 @@ export const AddToCartRequest = () => {
 
       toast.success("", "product added to cart");
     } catch (err: any) {
-      console.error("Error sending reset token:", err);
+      console.error("Error", err);
 
       if (err.response) {
         toast.error(err.response.data.message || "Something went wrong");
