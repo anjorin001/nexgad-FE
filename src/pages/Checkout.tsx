@@ -229,7 +229,7 @@ const Checkout = () => {
 
 
         if (response.data?.data?.url) {
-          toast.success("Order placed successfully!");
+          toast.success("Proceeding to paymnet....");
           return response.data.data.url;
         } else {
           toast.error("Failed to process checkout. Please try again.");

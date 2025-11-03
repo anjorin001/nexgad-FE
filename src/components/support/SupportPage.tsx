@@ -168,7 +168,7 @@ export const SupportPage: React.FC<SupportPageProp> = ({
                           className="text-sm font-medium"
                           style={{ color: "#263b51" }}
                         >
-                          ${order.totalAmount}
+                          ₦{order.totalAmount}
                         </span>
                       </div>
                     </div>

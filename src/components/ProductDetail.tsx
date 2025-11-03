@@ -224,7 +224,7 @@ export const ProductDetailCtn: React.FC<ProductDetailProps> = ({
                 </button>
                 <button
                   onClick={() => {
-                    const slug = slugifyProduct(product.title, product._id);
+                    const slug = slugifyProduct(product.title, product.productId);
                     return handleShare(
                       product._id,
                       product.title,

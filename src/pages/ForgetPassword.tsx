@@ -14,12 +14,20 @@ export const ForgotPasswordFlow = () => {
 
   const handleEmailSubmit = async (emailValue: string) => {
     setIsLoading(true);
-    setEmail(email)
+    setEmail(email);
     try {
       await api.post("/auth/forget-password", { email: emailValue });
       setStep(2);
     } catch (err: any) {
       console.error("Error sending reset token:", err);
+
+      if (
+        err.response.data.message === "you still have a valid token in email" //TODO test
+      ) {
+        toast.error(err.response.data.message || "Something went wrong");
+        setStep(2);
+        return;
+      }
 
       if (err.response) {
         toast.error(err.response.data.message || "Something went wrong");
@@ -53,7 +61,7 @@ export const ForgotPasswordFlow = () => {
         message: "Enter your new password to login",
         duration: 10000,
       });
-      navigate("/login")
+      navigate("/login");
     } catch (err: any) {
       console.error("Error sending reset token:", err);
 
