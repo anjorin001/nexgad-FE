@@ -2,6 +2,7 @@ import { Package, X } from "lucide-react";
 import type { Order } from "../../../components/orderComponents/OrderInterfaces";
 import {
   statusConfig,
+  SupportTicketStatus,
   type SupportTicket,
 } from "../../../components/support/types";
 
@@ -232,7 +233,7 @@ export const ViewTicketModal: React.FC<ViewTicketModalProp> = ({
                   )}
                 </div>
               </div>
-              
+
               <div
                 className="border rounded-lg p-4"
                 style={{ borderColor: "#CBDCEB" }}
@@ -253,15 +254,17 @@ export const ViewTicketModal: React.FC<ViewTicketModalProp> = ({
                   >
                     Send Reply
                   </button>
-                  <button
-                    onClick={() => {
-                      onCloseTicket(ticket);
-                      onClose();
-                    }}
-                    className="w-full px-4 py-2 border border-red-300 text-red-600 rounded-md hover:bg-red-50 transition-colors"
-                  >
-                    Close Ticket
-                  </button>
+                  {ticket.status !== SupportTicketStatus.CLOSED && (
+                    <button
+                      onClick={() => {
+                        onCloseTicket(ticket);
+                        onClose();
+                      }}
+                      className="w-full px-4 py-2 border border-red-300 text-red-600 rounded-md hover:bg-red-50 transition-colors"
+                    >
+                      Close Ticket
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
