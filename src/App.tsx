@@ -24,6 +24,7 @@ import Support from "./pages/Support";
 import Wishlist from "./pages/Wishlist";
 import { ToastDemo, ToastProvider } from "./utils/ToastNotification";
 import PaymentStatusPage from "./pages/PaymentStatus";
+import MaintenancePage from "./pages/Maintainance";
 
 let hasVisited = false;
 const AppContent = () => {
@@ -51,7 +52,7 @@ const AppContent = () => {
   }
   return (
     <Routes>
-      <Route element={<UserLayout />}>
+      {/* <Route element={<UserLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPasswordFlow />} />
@@ -76,7 +77,8 @@ const AppContent = () => {
             <AdminRouter />
           </AdminProtector>
         }
-      />
+      /> */}
+      <Route path="*" element={<MaintenancePage />} />
     </Routes>
   );
 };
