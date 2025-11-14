@@ -1,4 +1,10 @@
 routes:
+  # Rule 1 (API Proxy - must be first)
   - type: rewrite
-    source: /.* 
+    source: /api/*
+    destination: https://nexgad-backend.onrender.com/api/v1/:splat
+
+  # Rule 2 (Client Routing)
+  - type: rewrite
+    source: /*
     destination: /index.html
