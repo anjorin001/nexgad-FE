@@ -1,7 +1,6 @@
 import {
   CheckCircle,
   Edit2,
-  Globe,
   Lock,
   LogOut,
   Mail,
@@ -129,9 +128,14 @@ export const UserProfile: React.FC<UserProfileProps> = ({
   };
 
   return (
- <>
+    <>
       {isLoading ? (
-        <Loader fullScreen={true} size={64} thickness={1} label="Updating profile info" />
+        <Loader
+          fullScreen={true}
+          size={64}
+          thickness={1}
+          label="Updating profile info"
+        />
       ) : (
         <div className="min-h-screen p-4">
           <div className="max-w-4xl mx-auto space-y-4">
@@ -145,13 +149,21 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                   <h1 className="text-xl font-bold mb-1 truncate">
                     {userData.firstName} {userData.lastName}
                   </h1>
-                  <p className="text-white/80 text-sm mb-2 truncate">{userData.email}</p>
-                  <p className="text-white/70 text-xs">
-                    Member since {new Date(userData.joinedDate).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long'
-                    })}
+                  <p className="text-white/80 text-sm mb-2 truncate">
+                    {userData.email}
                   </p>
+                  {userData.joinedDate && (
+                    <p className="text-white/70 text-xs">
+                      Member since{" "}
+                      {new Date(userData.joinedDate).toLocaleDateString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "long",
+                        }
+                      )}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -204,8 +216,13 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                     {isEditing ? (
                       <input
                         type="text"
-                        value={editData.firstName || ''}
-                        onChange={(e) => setEditData(prev => ({ ...prev, firstName: e.target.value }))}
+                        value={editData.firstName || ""}
+                        onChange={(e) =>
+                          setEditData((prev) => ({
+                            ...prev,
+                            firstName: e.target.value,
+                          }))
+                        }
                         className="w-full px-3 py-2 border border-[#CBDCEB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#456882] text-sm"
                         placeholder="First name"
                       />
@@ -223,8 +240,13 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                     {isEditing ? (
                       <input
                         type="text"
-                        value={editData.lastName || ''}
-                        onChange={(e) => setEditData(prev => ({ ...prev, lastName: e.target.value }))}
+                        value={editData.lastName || ""}
+                        onChange={(e) =>
+                          setEditData((prev) => ({
+                            ...prev,
+                            lastName: e.target.value,
+                          }))
+                        }
                         className="w-full px-3 py-2 border border-[#CBDCEB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#456882] text-sm"
                         placeholder="Last name"
                       />
@@ -254,8 +276,13 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                   {isEditing ? (
                     <input
                       type="tel"
-                      value={editData.phoneNumber || ''}
-                      onChange={(e) => setEditData(prev => ({ ...prev, phoneNumber: e.target.value }))}
+                      value={editData.phoneNumber || ""}
+                      onChange={(e) =>
+                        setEditData((prev) => ({
+                          ...prev,
+                          phoneNumber: e.target.value,
+                        }))
+                      }
                       className="w-full px-3 py-2 border border-[#CBDCEB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#456882] text-sm"
                       placeholder="+234 xxx xxx xxxx"
                     />
@@ -274,14 +301,19 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                   {isEditing ? (
                     <input
                       type="text"
-                      value={editData.address1 || ''}
-                      onChange={(e) => setEditData(prev => ({ ...prev, address1: e.target.value }))}
+                      value={editData.address1 || ""}
+                      onChange={(e) =>
+                        setEditData((prev) => ({
+                          ...prev,
+                          address1: e.target.value,
+                        }))
+                      }
                       className="w-full px-3 py-2 border border-[#CBDCEB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#456882] text-sm"
                       placeholder="Primary address"
                     />
                   ) : (
                     <p className="text-[#1B3C53] font-medium bg-gray-50 p-2 rounded-md text-sm">
-                      {userData.address1 || 'Not provided'}
+                      {userData.address1 || "Not provided"}
                     </p>
                   )}
                 </div>
@@ -294,14 +326,19 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                   {isEditing ? (
                     <input
                       type="text"
-                      value={editData.address2 || ''}
-                      onChange={(e) => setEditData(prev => ({ ...prev, address2: e.target.value }))}
+                      value={editData.address2 || ""}
+                      onChange={(e) =>
+                        setEditData((prev) => ({
+                          ...prev,
+                          address2: e.target.value,
+                        }))
+                      }
                       className="w-full px-3 py-2 border border-[#CBDCEB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#456882] text-sm"
                       placeholder="Secondary address"
                     />
                   ) : (
                     <p className="text-[#1B3C53] font-medium bg-gray-50 p-2 rounded-md text-sm">
-                      {userData.address2 || 'Not provided'}
+                      {userData.address2 || "Not provided"}
                     </p>
                   )}
                 </div>
@@ -329,7 +366,9 @@ export const UserProfile: React.FC<UserProfileProps> = ({
 
             {/* Account Actions */}
             <div className="bg-white rounded-lg p-6">
-              <h2 className="text-lg font-bold text-[#1B3C53] mb-4">Account Actions</h2>
+              <h2 className="text-lg font-bold text-[#1B3C53] mb-4">
+                Account Actions
+              </h2>
               <div className="space-y-3">
                 <button
                   onClick={onLogout}
