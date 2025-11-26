@@ -85,43 +85,26 @@ const LoginCnt: React.FC<LoginProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#CBDCEB] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full">
-        {/* Main Card */}
-        <div className="bg-white rounded-sm shadow-2xl p-8 border border-[#456882]/10">
+    <div className="min-h-screen bg-[#CBDCEB] flex items-center justify-center p-4">
+      <div className="w-full max-w-sm">
+        <div className="bg-white rounded-lg shadow-lg p-6">
           {/* Header */}
-          <div className="text-center mb-8">
-            <div className="mb-6">
-              <NavLink
-                to="/"
-                className="text-3xl font-bold text-[#1B3C53] hover:text-[#456882] transition-colors duration-200"
-              >
-                NexGad
-              </NavLink>
-            </div>
-            <h2 className="text-3xl font-bold text-[#1B3C53] mb-2">
-              Sign in to your account
-            </h2>
-            <p className="text-[#456882]/70">
-              Or{" "}
-              <NavLink
-                to="/register"
-                className="text-[#456882] hover:text-[#1B3C53] font-semibold hover:underline transition-colors duration-200"
-              >
-                create a new account
-              </NavLink>
+          <div className="text-center mb-6">
+            <h1 className="text-2xl font-bold text-[#1B3C53] mb-1">Sign in</h1>
+            <p className="text-sm text-[#456882]/70">
+              Welcome back! Please enter your details
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Field */}
+          <div className="space-y-4">
+            {/* Email */}
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-semibold text-[#1B3C53] mb-2"
+                className="block text-sm font-medium text-[#1B3C53] mb-1.5"
               >
-                Email Address
+                Email
               </label>
               <input
                 id="email"
@@ -129,25 +112,23 @@ const LoginCnt: React.FC<LoginProps> = ({
                 type="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                className={`w-full px-4 py-3 bg-[#CBDCEB]/30 border-2 rounded-xl focus:outline-none transition-all duration-200 ${
+                className={`w-full px-3 py-2 bg-white border rounded-md focus:outline-none focus:ring-2 text-sm ${
                   errors.email
-                    ? "border-red-500 focus:border-red-500"
-                    : "border-[#CBDCEB] focus:border-[#456882] focus:bg-white"
+                    ? "border-red-500 focus:ring-red-500"
+                    : "border-[#CBDCEB] focus:ring-[#456882] focus:border-transparent"
                 }`}
-                placeholder="Enter your email address"
+                placeholder="john@example.com"
               />
               {errors.email && (
-                <p className="mt-2 text-sm text-red-600">{errors.email}</p>
+                <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>
               )}
             </div>
 
-          
-
-            {/* Password Field */}
+            {/* Password */}
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-semibold text-[#1B3C53] mb-2"
+                className="block text-sm font-medium text-[#1B3C53] mb-1.5"
               >
                 Password
               </label>
@@ -158,93 +139,85 @@ const LoginCnt: React.FC<LoginProps> = ({
                   type={showPassword ? "text" : "password"}
                   value={formData.password}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 pr-12 bg-[#CBDCEB]/30 border-2 rounded-xl focus:outline-none transition-all duration-200 ${
+                  className={`w-full px-3 py-2 pr-10 bg-white border rounded-md focus:outline-none focus:ring-2 text-sm ${
                     errors.password
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-[#CBDCEB] focus:border-[#456882] focus:bg-white"
+                      ? "border-red-500 focus:ring-red-500"
+                      : "border-[#CBDCEB] focus:ring-[#456882] focus:border-transparent"
                   }`}
-                  placeholder="Enter your password"
+                  placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={togglePasswordVisibility}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-[#456882] hover:text-[#1B3C53] transition-colors duration-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#456882] hover:text-[#1B3C53]"
                 >
-                  {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  {showPassword ? (
+                    <FaEyeSlash size={16} />
+                  ) : (
+                    <FaEye size={16} />
+                  )}
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-2 text-sm text-red-600">{errors.password}</p>
+                <p className="mt-1.5 text-xs text-red-600">{errors.password}</p>
               )}
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
-              <NavLink
-                to="/forgot-password"
-                className="text-sm text-[#456882] hover:text-[#1B3C53] hover:underline transition-colors duration-200"
+            {/* Forgot Password */}
+            <div className="flex justify-end">
+              <a
+                href="/forgot-password"
+                className="text-xs text-[#456882] hover:text-[#1B3C53] hover:underline"
               >
-                Forgot your password?
-              </NavLink>
+                Forgot password?
+              </a>
             </div>
 
             {/* Submit Button */}
             <button
-              type="submit"
+              onClick={handleSubmit}
               disabled={isLoading}
-              className="w-full bg-[#1B3C53] text-white py-3 px-4 rounded-xl font-semibold text-lg hover:bg-[#456882] focus:outline-none focus:ring-4 focus:ring-[#1B3C53]/20 transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+              className="w-full bg-[#1B3C53] text-white py-2.5 rounded-md font-medium text-sm hover:bg-[#456882] focus:outline-none focus:ring-2 focus:ring-[#1B3C53] focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
-                <div className="flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                <span className="flex items-center justify-center">
+                  <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
                   Signing in...
-                </div>
+                </span>
               ) : (
                 "Sign in"
               )}
             </button>
-          </form>
 
-          {/* Divider */}
-          <div className="relative my-8">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#CBDCEB]"></div>
+            {/* Divider */}
+            <div className="relative my-4">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-[#CBDCEB]"></div>
+              </div>
+              <div className="relative flex justify-center text-xs">
+                <span className="px-2 bg-white text-[#456882]/70">Or</span>
+              </div>
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-[#456882]/70 font-medium">
-                Or sign in with
-              </span>
-            </div>
+
+            {/* Google Sign In */}
+            <button
+              onClick={handleGoogleLogin}
+              className="w-full flex items-center justify-center px-4 py-2.5 border border-[#CBDCEB] rounded-md text-sm font-medium text-[#1B3C53] bg-white hover:bg-[#CBDCEB]/20 transition-colors"
+            >
+              <FaGoogle className="mr-2" size={16} />
+              Continue with Google
+            </button>
           </div>
-
-          {/* Google Sign In */}
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            className="w-full flex items-center justify-center px-4 py-3 border-2 border-[#CBDCEB] rounded-xl text-[#1B3C53] bg-white hover:bg-[#CBDCEB]/20 hover:border-[#456882] transition-all duration-200 transform hover:scale-[1.02] font-semibold"
-          >
-            <FaGoogle className="text-lg mr-3" />
-            Continue with Google
-          </button>
 
           {/* Footer */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-[#456882]/70">
-              Don't have an account?{" "}
-              <NavLink
-                to="/register"
-                className="text-[#1B3C53] hover:text-[#456882] font-semibold hover:underline transition-colors duration-200"
-              >
-                Sign up here
-              </NavLink>
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom Brand */}
-        <div className="text-center mt-8">
-          <p className="text-[#456882]/60 text-sm">
-            Secure login powered by NexGad
+          <p className="text-center text-sm text-[#456882]/70 mt-6">
+            Don't have an account?{" "}
+            <NavLink
+              to={"/register"}
+              className="text-[#1B3C53] font-medium hover:underline"
+            >
+              Sign up
+            </NavLink>
           </p>
         </div>
       </div>

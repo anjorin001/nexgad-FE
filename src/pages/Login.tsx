@@ -46,7 +46,7 @@ const Login = () => {
 
       localStorage.setItem("nexgad_token", response.data.token);
       localStorage.setItem("nexgad_user", JSON.stringify(userData));
-      
+
       setUserData(userData);
 
       toast.success("Login", "Login Successful");
@@ -59,16 +59,11 @@ const Login = () => {
         navigate("/");
       }
     } catch (err: any) {
-      if (err.response && err.response.data) {
+      console.log(err);
+      if (err?.response?.data) {
         handleBackendErrors(err.response.data);
         toast.error("Login Error", err.response.data.message);
-      } else {
-        toast.error(
-          "Registeration Error",
-          "something went wrong, try again later"
-        );
-        window.dispatchEvent(new CustomEvent("network-error"));
-      }
+      } 
 
       if (
         err.code === "ERR_NETWORK" ||

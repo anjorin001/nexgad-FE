@@ -31,8 +31,12 @@ api.interceptors.response.use(
     }
 
     const status = error.response?.status;
-    if (status === 401) {
-      const originalRequest = (error.config as any) || {};
+    const originalRequest = (error.config as any) || {};
+    const reqUrl: string = originalRequest.url || "";
+
+    const isAuthEndpoint = /\/auth\/?(login|register|forgot|reset|change-password)/i.test(reqUrl);
+
+    if (status === 401 && !isAuthEndpoint) {
       if (!originalRequest._retry) {
         originalRequest._retry = true;
         try {
@@ -47,5 +51,6 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
 
 export default api;
